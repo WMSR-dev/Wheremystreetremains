@@ -302,6 +302,7 @@
 }
 
 .dot {
+    display: hidden;
   width: 10px;
   height: 10px;
   padding: 0;

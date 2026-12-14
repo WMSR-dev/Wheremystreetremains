@@ -1,40 +1,73 @@
+
 [
   {
-    "id": "beach",
-    "name": {"en":"Beach"},
-    "cover": "assets/imgs/joud/1.jpg",
+    "id": "aya",
+    "name": {"en": "Aya"},
+    "cover": "assets/imgs/aya/1.jpg",
     "photos": [
-      {
-        "id": "joud1",
-        "src": "assets/imgs/joud/1.jpg",
-        "caption": {
-          "en": "Gaza City"
-        },
-        "date": "2025-06-12"
-      }
+      {"id": "aya1", "src": "assets/imgs/aya/1.jpg", "caption": {"en": ""}},
+      {"id": "aya2", "src": "assets/imgs/aya/2.jpg", "caption": {"en": ""}},
+      {"id": "aya3", "src": "assets/imgs/aya/3.jpg", "caption": {"en": ""}},
+      {"id": "aya9", "src": "assets/imgs/aya/9.jpg", "caption": {"en": ""}}
     ]
   },
   {
-    "id": "work",
-    "name": {"en":"Work"},
+    "id": "ibrahim",
+    "name": {"en": "Ibrahim"},
+    "cover": "assets/imgs/ibrahim/13.jpg",
+    "photos": [
+      {"id": "ibrahim1", "src": "assets/imgs/ibrahim/1.mp4", "caption": {"en": ""}},
+      {"id": "ibrahim13", "src": "assets/imgs/ibrahim/13.jpg", "caption": {"en": ""}},
+      {"id": "ibrahim17", "src": "assets/imgs/ibrahim/17.jpg", "caption": {"en": ""}},
+      {"id": "ibrahim8", "src": "assets/imgs/ibrahim/8.jpg", "caption": {"en": ""}}
+    ]
+  },
+  {
+    "id": "joud",
+    "name": {"en": "Joud"},
+    "cover": "assets/imgs/joud/1.jpg",
+    "photos": [
+      {"id": "joud1", "src": "assets/imgs/joud/1.jpg", "caption": {"en": "Gaza City"}, "date": "2025-06-12"},
+      {"id": "joud2", "src": "assets/imgs/joud/2.jpg", "caption": {"en": ""}},
+      {"id": "joud3", "src": "assets/imgs/joud/3.jpg", "caption": {"en": ""}},
+      {"id": "joud6", "src": "assets/imgs/joud/6.jpg", "caption": {"en": ""}},
+      {"id": "joud7", "src": "assets/imgs/joud/7.jpg", "caption": {"en": ""}}
+    ]
+  },
+  {
+    "id": "lana",
+    "name": {"en": "Lana"},
+    "cover": "assets/imgs/lana/2.jpg",
+    "photos": [
+      {"id": "lana2", "src": "assets/imgs/lana/2.jpg", "caption": {"en": ""}},
+      {"id": "lana3", "src": "assets/imgs/lana/3.jpg", "caption": {"en": ""}},
+      {"id": "lana7", "src": "assets/imgs/lana/7.jpg", "caption": {"en": ""}},
+      {"id": "lana8", "src": "assets/imgs/lana/8.jpg", "caption": {"en": ""}}
+    ]
+  },
+  {
+    "id": "leen",
+    "name": {"en": "Leen"},
+    "cover": "assets/imgs/leen/1.jpg",
+    "photos": [
+      {"id": "leen1", "src": "assets/imgs/leen/1.jpg", "caption": {"en": ""}},
+      {"id": "leen5", "src": "assets/imgs/leen/5.jpg", "caption": {"en": ""}},
+      {"id": "leen13", "src": "assets/imgs/leen/13.jpg", "caption": {"en": ""}},
+      {"id": "leen14", "src": "assets/imgs/leen/14.jpg", "caption": {"en": ""}},
+      {"id": "leen15", "src": "assets/imgs/leen/15.jpg", "caption": {"en": ""}},
+      {"id": "leen16", "src": "assets/imgs/leen/16.jpg", "caption": {"en": ""}}
+    ]
+  },
+  {
+    "id": "nour_hayek",
+    "name": {"en": "Nour Hayek"},
     "cover": "assets/imgs/nour_hayek/1.jpg",
     "photos": [
-      {
-        "id": "nour_hayek1",
-        "src": "assets/imgs/nour_hayek/1.jpg",
-        "caption": {
-          "en": "Family gathering"
-        },
-        "date": "2025-06-15"
-      },
-      {
-        "id": "nour_hayek3",
-        "src": "assets/imgs/nour_hayek/3.jpg",
-        "caption": {
-          "en": "The beach"
-        },
-        "date": "2025-07-01"
-      }
+      {"id": "nour_hayek1", "src": "assets/imgs/nour_hayek/1.jpg", "caption": {"en": "Family gathering"}, "date": "2025-06-15"},
+      {"id": "nour_hayek3", "src": "assets/imgs/nour_hayek/3.jpg", "caption": {"en": "The beach"}, "date": "2025-07-01"},
+      {"id": "nour_hayek7", "src": "assets/imgs/nour_hayek/7.jpg", "caption": {"en": ""}},
+      {"id": "nour_hayek11", "src": "assets/imgs/nour_hayek/11.jpg", "caption": {"en": ""}},
+      {"id": "nour_hayek12", "src": "assets/imgs/nour_hayek/12.jpg", "caption": {"en": ""}}
     ]
   }
 ]
