@@ -2,7 +2,7 @@
 const WORLD_W = 1600;
 const WORLD_H = 900;
 
-const cafe = { name: 'baba roti', x: 800, y: 420 };
+const cafe = { name: 'baba roti', x: 700, y: 380 };
 
 const people = [
   { name: 'Asem', from: 'baba roti'},
@@ -16,9 +16,13 @@ const people = [
 ]
 
 //kinda like a clock
-const DISTANCE = 220; //how far each person is from center / or next person
-const SPREAD = 120;  //how wide the lines spread (angle)
+const DISTANCE = 180; //how far each person is from center / or next person
+const SPREAD = 140;  //how wide the lines spread (angle)
 const START_DIRECTION = 0; // which way the lines grow
+const FIRST_LINE = 1.5; //this is when Asem's line starts
+const GAP = 1.2; //seconds between one person's line and the next
+const LINE_TIME = 1; //how long it takes one line to grow
+const PERSON_FADE = 0.5; //how long a person takes to fade in once their line is connected
 
 function placeChildren(parent, direction) {
   const children = findChildren(parent.name);
@@ -53,8 +57,20 @@ function findChildren(name) {
   }
   return children;
 }
-
-
+//findChildren collects everyone who matches into a list, e.g how many ppl did asem bring in
+//  but find person stops at the first match and returns it
+// whereas find person is about asking who they are connected to directly
+function findPerson(name) {
+  if (name === cafe.name) {
+    return cafe;
+  }
+  for (let i = 0; i < people.length; i++){
+    if (people[i].name === name) {
+      return people[i];
+    }
+  }
+  return null;
+}
 
 export function startNetworkSketch(frameId) {
   const frame = document.getElementById(frameId);
@@ -84,19 +100,50 @@ export function startNetworkSketch(frameId) {
 
       p.noStroke();
       p.fill(139, 0, 0, progress * 255);
-      p.circle(cafe.x, cafe.y, 300);
+      p.circle(cafe.x, cafe.y, 240);
     }
 
-    function drawDebugPeople() {
+    //just to see them rn
+    function drawPeople(t) {
       for (let i = 0; i < people.length; i++){
         const person = people[i];
 
-        p.noStroke();
-        p.fill('#111');
-        p.circle(person.x, person.y, 20);
+        // the line starts at (FIRST_LINE + (i * GAP)) and takes LINE_TIME to grow
+        const arrive = FIRST_LINE + i * GAP + LINE_TIME;
+        const progress = p.constrain((t - arrive) / PERSON_FADE, 0, 1);
+        const alpha = progress * 255;
 
+        //the person circle
+        p.noStroke();
+        p.fill(139, 0, 0, alpha);
+        p.circle(person.x, person.y, 40);
+
+        //the name centered
+        p.fill(17, 17, 17, alpha);
         p.textSize(24);
-        p.text(person.name, person.x + 15, person.y - 15);
+        p.textAlign(p.CENTER, p.TOP);
+        p.text(person.name, person.x, person.y + 40);
+      }
+
+
+
+    }
+    function drawLines(t) {
+      for (let i = 0; i < people.length; i++){
+        const person = people[i];
+        const start = findPerson(person.from);
+
+        const lineStart = FIRST_LINE + i * GAP;
+        const progress = p.constrain((t - lineStart) / LINE_TIME, 0, 1);
+
+        if (progress > 0) {
+          const endX = p.lerp(start.x, person.x, progress);
+          const endY = p.lerp(start.y, person.y, progress);
+
+          p.stroke('#111');
+          p.strokeWeight(3);
+          p.line(start.x, start.y, endX, endY);
+        }
       }
     }
     p.draw = function () {
@@ -132,8 +179,14 @@ export function startNetworkSketch(frameId) {
       p.strokeWeight(4);
       p.rect(0, 0, WORLD_W, WORLD_H);
 
+      //guiding lines, delete l8r
+      p.stroke('blue');
+      p.strokeWeight(4);
+      p.line(0, 720, WORLD_W, 720);
+
+      drawLines(t);
       drawCafe(t);
-      drawDebugPeople();
+      drawPeople();
 
       p.pop();
 
