@@ -3,7 +3,8 @@ import { startFilm, choices} from './film.js';
 import { initMessenger } from './desktop.js';
 import { initDesktopIcons } from './desktop-icons.js';
 import { initGallery } from './gallery.js';
-import {t} from './i18n.js';
+import { t } from './i18n.js';
+import { startNetworkSketch } from './network.js';
 
 // const data = await loadData();
 // console.log('data loaded', data);
@@ -50,6 +51,7 @@ async function goToDesktop() {
 
 showScene('film');
 // startFilm(goToDesktop);
+startNetworkSketch('network-1');
 startFilm(goToLoading);
 
 // document.getElementById('begin').addEventListener('click',()=>{

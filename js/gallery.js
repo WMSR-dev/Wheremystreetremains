@@ -43,7 +43,7 @@ export async function initGallery() {
 
         try {
 
-            const response = await fetch('../data/photos.json');
+            const response = await fetch('data/photos.json');
 
             if (!response.ok) {
                 throw new Error('Could not load photos.json');

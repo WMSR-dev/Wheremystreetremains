@@ -22,7 +22,7 @@ export async function initMessenger() {
 
         try {
 
-            const response = await fetch('../data/messages.json');
+            const response = await fetch('data/messages.json');
 
             if (!response.ok) {
                 throw new Error('Could not load messages.json');

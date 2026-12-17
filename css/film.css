@@ -150,6 +150,13 @@
     stroke-dashoffset: 1;
 }
 
+.network-sketch{
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
 /*network animation*/
 /*from big circle to asem circle*/
 #network-1.active .place{
