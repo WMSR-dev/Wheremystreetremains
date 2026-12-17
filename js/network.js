@@ -24,6 +24,7 @@ const FIRST_LINE = 1.5; //this is when Asem's line starts
 const GAP = 1.2; //seconds between one person's line and the next
 const LINE_TIME = 1; //how long it takes one line to grow
 const PERSON_FADE = 0.5; //how long a person takes to fade in once their line is connected
+const SPIN_SPEED = 6;
 
 const CAFE_SIZE = 240 * NETWORK_SCALE;
 const PERSON_SIZE = 40 * NETWORK_SCALE;
@@ -45,8 +46,17 @@ function placeChildren(parent, direction) {
 
     placeChildren(child, angle);
 
+  }
+}
 
+function measureFromCafe() {
+  for (let i = 0; i < people.length; i++){
+    const person = people[i];
+    const dx = person.x - cafe.x;
+    const dy = person.y - cafe.y;
 
+    person.distance = Math.sqrt(dx * dx + dy * dy);
+    person.angle = Math.atan2(dy, dx) * 180 / Math.PI;
   }
 }
 
@@ -79,6 +89,7 @@ export function startNetworkSketch(frameId) {
   const frame = document.getElementById(frameId);
   const holder = frame.querySelector('.network-sketch');
   placeChildren(cafe, START_DIRECTION);
+  measureFromCafe();
 //now the  sketch to be handed to p5 here
 
   function sketch(p) {
@@ -119,13 +130,13 @@ export function startNetworkSketch(frameId) {
         //the person circle
         p.noStroke();
         p.fill(139, 0, 0, alpha);
-        p.circle(person.x, person.y, PERSON_SIZE);
+        p.circle(person.drawX, person.drawY, PERSON_SIZE);
 
         //the name centered
         p.fill(17, 17, 17, alpha);
         p.textSize(24);
         p.textAlign(p.CENTER, p.TOP);
-        p.text(person.name, person.x, person.y + PERSON_SIZE / 2 + 8);
+        p.text(person.name, person.drawX, person.drawY + PERSON_SIZE / 2 + 8);
       }
 
 
@@ -140,12 +151,12 @@ export function startNetworkSketch(frameId) {
         const progress = p.constrain((t - lineStart) / LINE_TIME, 0, 1);
 
         if (progress > 0) {
-          const endX = p.lerp(start.x, person.x, progress);
-          const endY = p.lerp(start.y, person.y, progress);
+          const endX = p.lerp(start.drawX, person.drawX, progress);
+          const endY = p.lerp(start.drawY, person.drawY, progress);
 
           p.stroke('#111');
           p.strokeWeight(3);
-          p.line(start.x, start.y, endX, endY);
+          p.line(start.drawX, start.drawY, endX, endY);
         }
       }
     }
@@ -187,12 +198,37 @@ export function startNetworkSketch(frameId) {
       p.strokeWeight(4);
       p.line(0, 720, WORLD_W, 720);
 
+      //work out where everyone is right now, before drawing anything
+      updatePositions(t);
+
       drawLines(t);
       drawCafe(t);
-      drawPeople();
+      drawPeople(t);
 
       p.pop();
 
+    }
+
+    function updatePositions(t) {
+      //network spin starts when the last person has appeared
+      const lastArrive = FIRST_LINE + (people.length - 1) * GAP + LINE_TIME + PERSON_FADE;
+
+      let spin = 0;
+      if (t > lastArrive) {
+        spin = (t - lastArrive) * SPIN_SPEED;
+      }
+
+      cafe.drawX = cafe.x;
+      cafe.drawY = cafe.y;
+
+      for (let i = 0; i < people.length; i++){
+        const person = people[i];
+
+        const radians = (person.angle + spin) * Math.PI / 180;
+
+        person.drawX = cafe.x + Math.cos(radians) * person.distance;
+        person.drawY = cafe.y + Math.sin(radians) * person.distance;
+      }
     }
 
   }
