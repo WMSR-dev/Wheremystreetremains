@@ -5,6 +5,7 @@ import { initDesktopIcons } from './desktop-icons.js';
 import { initGallery } from './gallery.js';
 import { t } from './i18n.js';
 import { startNetworkSketch } from './network.js';
+import { startTimed } from './timed.js';
 
 // const data = await loadData();
 // console.log('data loaded', data);
@@ -51,8 +52,10 @@ async function goToDesktop() {
 
 showScene('film');
 // startFilm(goToDesktop);
-startNetworkSketch('network-1', 0);
-startNetworkSketch('network-2', 20);
+startNetworkSketch('network-1', 0, false);
+startNetworkSketch('babaroti-vn', 20, true);
+startNetworkSketch('network-2', 77, false);
+startTimed();
 startFilm(goToLoading);
 
 // document.getElementById('begin').addEventListener('click',()=>{

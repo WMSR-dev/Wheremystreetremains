@@ -34,6 +34,18 @@
     object-fit: cover;
 }
 
+/*.frame .tree-photo{
+    top: 12%;
+    left:4%;
+    width: auto;
+    height: 55%;
+    opacity: 0;
+}*/
+
+.tree-bg{
+    opacity:0;
+}
+
 .map-png{
     position: absolute;
     top: 10%;
@@ -179,6 +191,10 @@
     animation: show-pin 1.5s ease-out both;
 }
 
+#network-1.active .tree-bg{
+    animation: fade-behind 3s ease-in-out 11.4s both;
+    }
+
 #network-1.active .l1{
     animation: line-grow 2s ease-out 1.5s forwards;
 }
@@ -187,6 +203,18 @@
     animation: show-pin 1s ease-out 3.5s both;
 }
 
+
+#network-1 .caption-2{
+    opacity: 0;
+}
+
+#network-1.active .caption-1{
+    animation: fade-out 0.8s ease-in 11s forwards;
+}
+
+#network-1.active .caption-2{
+    animation: fade-in 0.8s ease-out 11.6s both;
+}
 /*line and pin to x*/
 
 #network-1.active .l2{
@@ -203,6 +231,8 @@
 #network-1.active .p3{
     animation: show-pin 1s ease-out 9.5s both;
 }
+
+
 
 
 
@@ -227,6 +257,74 @@
     animation: show-pin 1s ease-out 4.5s both;
 }
 
+.timed{
+    opacity: 0;
+    transition: opacity 0.6s ease, filter 0.6s ease;
+}
+
+.timed.showing{
+    opacity: 1;
+}
+
+.frame .vn-photo{
+    top: 6%;
+    height: 72%;
+    object-fit: contain;
+    filter: blur(12px);
+}
+
+.frame .vn-photo.showing{
+    filter:blur(0px);
+}
+
+#babaroti-vn .tree-bg{
+    opacity: 0.22;
+    filter: blur(2px);
+}
+
+.chat-photo{
+    position: absolute;
+    padding: 0.4vw;
+    background: #eeeeee;
+    border-radius: 0.9vw;
+}
+
+.frame .chat-photo img{
+    position: static;
+    width: 100%;
+    height: auto;
+    border-radius: 0.35vw;
+}
+
+.chat-time{
+    display: block;
+    margin-top: 0.25vw;
+    text-align: right;
+    font-size: 0.7vw;
+    color: #888;
+}
+/*
+.frame .collage{
+    height: auto;
+    border: 0.4vw solid #fff;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+    filter: blur(12px);
+}
+
+.frame .collage.showing{
+    filter: blur(0px);
+}*/
+
+
+
+.world-box{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(100%, calc(100vh*16/9));
+    aspect-ratio: 16/9;
+    transform: translate(-50%, -50%);
+}
 @keyframes line-grow{
     from{
         stroke-dashoffset: 1;
@@ -322,6 +420,26 @@
     }
 }*/
 
+@keyframes fade-behind{
+    from{
+        opacity: 0;
+        filter: blur(16px);
+    } to{
+        opacity: 0.22;
+        filter: blur(2px);
+    }
+}
+
+
+@keyframes fade-out{
+    from{
+        opacity: 1;
+    }
+    to{
+        opacity: 0;
+    }
+}
+
 .map-png circle{
     fill:darkgreen;
 }
@@ -335,6 +453,10 @@
     font-size: 1.3rem;
     font-weight: 400;
     color:black;
+}
+
+.caption.timed{
+    transition: none;
 }
 
 .film-nav {

@@ -2,6 +2,11 @@
 const NETWORK_SCALE = 0.75;
 const WORLD_W = 1600;
 const WORLD_H = 900;
+const COMMUNITY_BRANCHES = 10; //total lines leaving the cafe
+const COMMUNITY_DEPTH = 4; //how many steps out
+const COMMUNITY_RING_TIME = 10; // seconds between growth steps
+
+const community = [];
 
 const cafe = { name: 'baba roti', x: 700, y: 380 };
 
@@ -49,9 +54,44 @@ function placeChildren(parent, direction) {
   }
 }
 
-function measureFromCafe() {
-  for (let i = 0; i < people.length; i++){
-    const person = people[i];
+function sproutCommunity(parent, direction, depth) {
+  if (depth === COMMUNITY_DEPTH) {
+    return;
+  }
+
+  // the café sends out many branches; everyone after that brings in 1 or 2 people
+   let count = 1 + Math.floor(Math.random() * 2);
+   if (depth === 0) {
+     count = COMMUNITY_BRANCHES;
+   }
+
+  for (let i = 0; i < count; i++) {
+    let angle = direction + (Math.random() * 70 - 35);
+    if (depth === 0) {
+      angle = (360 / count) * i;
+    }
+    let length = 90 + Math.random() * 60;
+    if (depth === 0) {
+      length = 160 + Math.random() * 60;
+    }
+
+    const radians = angle * Math.PI / 180;
+
+    const node = {
+      x: parent.x + Math.cos(radians) * length,
+      y: parent.y + Math.sin(radians) * length,
+      from: parent,
+      start: 1 + depth * COMMUNITY_RING_TIME + Math.random() * 6
+    };
+
+
+    community.push(node);
+    sproutCommunity(node, angle, depth + 1);
+  }
+}
+function measureFromCafe(list) {
+  for (let i = 0; i < list.length; i++){
+    const person = list[i];
     const dx = person.x - cafe.x;
     const dy = person.y - cafe.y;
 
@@ -85,11 +125,18 @@ function findPerson(name) {
   return null;
 }
 
-export function startNetworkSketch(frameId, skip) {
+export function startNetworkSketch(frameId, skip, growCommunity) {
   const frame = document.getElementById(frameId);
   const holder = frame.querySelector('.network-sketch');
   placeChildren(cafe, START_DIRECTION);
-  measureFromCafe();
+  measureFromCafe(people);
+  if (growCommunity === true) {
+    sproutCommunity(cafe, 0, 0);
+    for (let i = 0; i < people.length; i++) {
+          sproutCommunity(people[i], people[i].angle, 1);
+    }
+    measureFromCafe(community);
+  }
 //now the  sketch to be handed to p5 here
 
   function sketch(p) {
@@ -133,10 +180,13 @@ export function startNetworkSketch(frameId, skip) {
         p.circle(person.drawX, person.drawY, PERSON_SIZE);
 
         //the name centered
-        p.fill(17, 17, 17, alpha);
-        p.textSize(24);
-        p.textAlign(p.CENTER, p.TOP);
-        p.text(person.name, person.drawX, person.drawY + PERSON_SIZE / 2 + 8);
+        if (!growCommunity === true) {
+          p.fill(17, 17, 17, alpha);
+          p.textSize(24);
+          p.textAlign(p.CENTER, p.TOP);
+          p.text(person.name, person.drawX, person.drawY + PERSON_SIZE / 2 + 8);
+        }
+
       }
 
 
@@ -160,6 +210,28 @@ export function startNetworkSketch(frameId, skip) {
         }
       }
     }
+    function drawCommunity(frameT) {
+      for (let i = 0; i < community.length; i++) {
+              const node = community[i];
+              const progress = p.constrain((frameT - node.start) / 1.5, 0, 1);
+
+              if (progress > 0) {
+                const endX = p.lerp(node.from.drawX, node.drawX, progress);
+                const endY = p.lerp(node.from.drawY, node.drawY, progress);
+
+                p.stroke(17, 17, 17, 90);
+                p.strokeWeight(2);
+                p.line(node.from.drawX, node.from.drawY, endX, endY);
+              }
+
+              if (progress === 1) {
+                p.noStroke();
+                p.fill(139, 0, 0, 90);
+                p.circle(node.drawX, node.drawY, 12);
+              }
+
+            }
+    }
     p.draw = function () {
       const isActive = frame.classList.contains('active');
 
@@ -177,9 +249,15 @@ export function startNetworkSketch(frameId, skip) {
       }
 
       //each animation timed against t, which converts form ms to s
-      const t = (p.millis() - startTime) / 1000 + skip;
-      p.background('#f9f9f9');
+      // const t = (p.millis() - startTime) / 1000 + skip;
+      // seconds since this frame appeared
+      const frameT = (p.millis() - startTime) / 1000;
 
+      // seconds in the network's story (later frames start further along)
+      const t = frameT + skip;
+
+      // p.background('#f9f9f9');
+      p.clear();
       //how many times is the window wider/higher than the world
       const s = Math.min(p.width / WORLD_W, p.height / WORLD_H);
       p.push();
@@ -188,19 +266,22 @@ export function startNetworkSketch(frameId, skip) {
       p.scale(s);
 
       //outline to see the canvas for now, delete l8r
-      p.noFill();
-      p.stroke('red');
-      p.strokeWeight(4);
-      p.rect(0, 0, WORLD_W, WORLD_H);
+      // p.noFill();
+      // p.stroke('red');
+      // p.strokeWeight(4);
+      // p.rect(0, 0, WORLD_W, WORLD_H);
 
       //guiding lines, delete l8r
-      p.stroke('blue');
-      p.strokeWeight(4);
-      p.line(0, 720, WORLD_W, 720);
+      // p.stroke('blue');
+      // p.strokeWeight(4);
+      // p.line(0, 720, WORLD_W, 720);
 
       //work out where everyone is right now, before drawing anything
       updatePositions(t);
 
+      if (growCommunity === true) {
+             drawCommunity(frameT);
+           }
       drawLines(t);
       drawCafe(t);
       drawPeople(t);
@@ -221,14 +302,27 @@ export function startNetworkSketch(frameId, skip) {
       cafe.drawX = cafe.x;
       cafe.drawY = cafe.y;
 
-      for (let i = 0; i < people.length; i++){
-        const person = people[i];
+      // for (let i = 0; i < people.length; i++){
+      //   const person = people[i];
 
-        const radians = (person.angle + spin) * Math.PI / 180;
+      //   const radians = (person.angle + spin) * Math.PI / 180;
 
-        person.drawX = cafe.x + Math.cos(radians) * person.distance;
-        person.drawY = cafe.y + Math.sin(radians) * person.distance;
-      }
+      //   person.drawX = cafe.x + Math.cos(radians) * person.distance;
+      //   person.drawY = cafe.y + Math.sin(radians) * person.distance;
+      // }
+      spinAroundCafe(people, spin);
+      spinAroundCafe(community, spin);
+
+    }
+
+    function spinAroundCafe(list, spin) {
+      for (let i = 0; i < list.length; i++){
+             const item = list[i];
+             const radians = (item.angle + spin) * Math.PI / 180;
+
+             item.drawX = cafe.x + Math.cos(radians) * item.distance;
+             item.drawY = cafe.y + Math.sin(radians) * item.distance;
+           }
     }
 
   }
