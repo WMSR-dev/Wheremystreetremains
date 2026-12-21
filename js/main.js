@@ -51,7 +51,8 @@ async function goToDesktop() {
 
 showScene('film');
 // startFilm(goToDesktop);
-startNetworkSketch('network-1');
+startNetworkSketch('network-1', 0);
+startNetworkSketch('network-2', 20);
 startFilm(goToLoading);
 
 // document.getElementById('begin').addEventListener('click',()=>{

@@ -97,25 +97,41 @@
 
 }
 
-.place-window{
+/*.place-window{
     position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+    top:0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    /*transform: translate(-50%, -50%);
     width: 40%;
-    aspect-ratio: 4/3;
-    overflow:hidden;
-}
-.place-illustration{
-    transform-origin: 79% 44%;
+    aspect-ratio: 4/3;*/
+    /*overflow:hidden;
+    clip-path: circle(0% at 50% 50%);
+}*/
+/*.place-illustration{
+    transform-origin: 22% 62%;
+}*/
+
+
+/*#map-2.active .place-window{
+    animation: portal-open 2.5s ease-in-out 5.5s both;
+}*/
+
+.place-photo{
+    opacity:0;
 }
 
 
-#map-2.active .place-window{
-    animation: open-window 2.5s ease-in-out 5.5s both;
+#map-2.active .place-photo{
+    animation: focus-in 2.4s ease-in-out 10.4s both;
 }
-#map-2.active .place-illustration {
-    animation:  slow-zoom 6.5s ease-out 8s both;
+#map-2{
+    perspective: 1400px;
+}
+
+#map-2.active .map-png{
+    animation: tilt-walk 5.7s ease-in-out 5.5s both;
 }
 
 
@@ -188,9 +204,7 @@
     animation: show-pin 1s ease-out 9.5s both;
 }
 
-#network-2 .network path{
-    stroke-dashoffset: 0;
-}
+
 
 /* photos around the network appear one by one, 1s apart */
 #network-2.active .ph1{
@@ -257,7 +271,21 @@
     }
 }
 
-@keyframes open-window{
+@keyframes tilt-walk{
+    0%{
+        transform: rotateX(0deg) scale(1) translateY(0%);
+    }
+
+    35%{
+        transform: rotateX(58deg) scale(1.5) translateY(40%);
+    }
+
+    100%{
+        transform: rotateX(58deg) scale(1.5) translateY(0%);
+    }
+}
+
+/*@keyframes open-window{
 
         from {
             transform: translate(-50%, -50%) scale(0.05);
@@ -266,7 +294,7 @@
             transform: translate(-50%, -50%) scale(1);
             opacity: 1; }
 
-}
+}*/
 
 @keyframes loadingFade{
     from{
@@ -275,6 +303,24 @@
         opacity: 1;
     }
 }
+
+@keyframes focus-in{
+    from{
+        opacity: 0;
+        filter: blur(16px);
+    } to{
+        opacity: 1;
+        filter: blur(0px);
+    }
+}
+
+/*@keyframes portal-open{
+    from{
+        clip-path: circle(0% at 50% 50%)
+    } to{
+        clip-path: circle(75% at 50% 50%);
+    }
+}*/
 
 .map-png circle{
     fill:darkgreen;

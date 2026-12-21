@@ -85,7 +85,7 @@ function findPerson(name) {
   return null;
 }
 
-export function startNetworkSketch(frameId) {
+export function startNetworkSketch(frameId, skip) {
   const frame = document.getElementById(frameId);
   const holder = frame.querySelector('.network-sketch');
   placeChildren(cafe, START_DIRECTION);
@@ -177,7 +177,7 @@ export function startNetworkSketch(frameId) {
       }
 
       //each animation timed against t, which converts form ms to s
-      const t = (p.millis() - startTime) / 1000;
+      const t = (p.millis() - startTime) / 1000 + skip;
       p.background('#f9f9f9');
 
       //how many times is the window wider/higher than the world
