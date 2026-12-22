@@ -62,9 +62,10 @@ function updateNav(){
     }
 
     const isManual = frames[current].hasAttribute('data-manual');
-    if(isManual){
-        nextButton.hidden = true;
-    } else{
+
+    if (isManual) {
+        nextButton.hidden = !frames[current].dataset.selectionReady;
+    } else {
         nextButton.hidden = false;
     }
 }
@@ -176,4 +177,77 @@ function finish() {
   document.removeEventListener('keydown', handleKey);
 
   whenDone();
+}
+
+
+
+export function initPlaceSelection() {
+
+    // Configure both selection screens
+    const selectionScreens = [
+        {
+            id: 'selection-1',
+            buttonClass: '.place-button',
+            dataAttribute: 'place',
+            choiceKey: 'selection-1'
+        },
+        {
+            id: 'selection-2',
+            buttonClass: '.activity-button',
+            dataAttribute: 'activity',
+            choiceKey: 'selection-2'
+        }
+    ];
+
+    selectionScreens.forEach(screen => {
+
+        const frame = document.getElementById(screen.id);
+
+        if (!frame) return;
+
+        const buttons = frame.querySelectorAll(screen.buttonClass);
+
+        const selectedItems = new Set();
+
+        buttons.forEach(button => {
+
+            button.addEventListener('click', () => {
+
+                const item = button.dataset[screen.dataAttribute];
+
+                if (selectedItems.has(item)) {
+
+                    selectedItems.delete(item);
+                    button.classList.remove('selected');
+
+                } else {
+
+                    selectedItems.add(item);
+                    button.classList.add('selected');
+
+                }
+
+                button.setAttribute(
+                    'aria-pressed',
+                    selectedItems.has(item) ? 'true' : 'false'
+                );
+
+                // Save selections
+                choices[screen.choiceKey] = [...selectedItems];
+
+                // Enable existing film Next button
+                frame.dataset.selectionReady =
+                    selectedItems.size > 0 ? 'true' : '';
+
+                // Refresh navigation
+                if (frames[current] === frame) {
+                    updateNav();
+                }
+
+            });
+
+        });
+
+    });
+
 }

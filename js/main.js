@@ -1,5 +1,5 @@
 import {loadData} from './data.js';
-import { startFilm, choices} from './film.js';
+import { startFilm, choices, initPlaceSelection} from './film.js';
 import { initMessenger } from './desktop.js';
 import { initDesktopIcons } from './desktop-icons.js';
 import { initGallery } from './gallery.js';
@@ -55,6 +55,9 @@ showScene('film');
 startNetworkSketch('network-1', 0, false);
 startNetworkSketch('babaroti-vn', 20, true);
 startNetworkSketch('network-2', 77, false);
+
+initPlaceSelection();
+
 startTimed();
 startFilm(goToLoading);
 

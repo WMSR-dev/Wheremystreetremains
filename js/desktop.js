@@ -48,10 +48,13 @@ export async function initMessenger() {
     // CONTACT HELPERS
     // =========================
 
+
     function getPeople() {
 
         const people = [...new Set(
-            messages.map(message => message.personId)
+            messages
+                .filter(message => message.arrived === true)
+                .map(message => message.personId)
         )];
 
         people.sort((a, b) => {
@@ -66,6 +69,7 @@ export async function initMessenger() {
         return people;
 
     }
+
 
 
     function formatName(personId) {
@@ -292,35 +296,62 @@ export async function initMessenger() {
     // SCHEDULE MESSAGE ARRIVALS
     // =========================
 
-    function scheduleMessages() {
 
-        messages.forEach(message => {
+    async function scheduleMessages() {
 
-            // Already arrived: nothing to schedule
-            if (message.arrived) return;
+        // Separate Asem's messages from everyone else's
+        const asemMessages = messages.filter(
+            message => message.personId === 'Asem'
+        );
 
-            const delay = Math.max(0, Number(message.delay) || 0);
+        const otherMessages = messages.filter(
+            message => message.personId !== 'Asem'
+        );
 
-            const timeout = delay * 1000;
-
-            setTimeout(() => {
-
-                message.arrived = true;
-
-                renderContacts();
-
-                // Update conversation if currently open
-                if (activePerson === message.personId) {
-
-                    renderConversation();
-
-                }
-
-            }, timeout);
-
+        // Asem's messages always arrive immediately
+        asemMessages.forEach(message => {
+            message.arrived = true;
         });
 
+        // Randomise the order of everyone else's messages
+        for (let i = otherMessages.length - 1; i > 0; i--) {
+
+            const j = Math.floor(Math.random() * (i + 1));
+
+            [otherMessages[i], otherMessages[j]] =
+                [otherMessages[j], otherMessages[i]];
+
+        }
+
+        // Render Asem's messages first
+        renderContacts();
+        renderConversation();
+
+        // Release remaining messages one at a time
+        for (const message of otherMessages) {
+
+            // Random delay between 5 and 10 seconds
+            const delay = Math.floor(
+                Math.random() * 5000
+            ) + 10000;
+
+            await new Promise(resolve => setTimeout(resolve, delay));
+
+            // Mark message as arrived
+            message.arrived = true;
+
+            // Refresh contact previews
+            renderContacts();
+
+            // Refresh conversation if currently open
+            if (activePerson === message.personId) {
+                renderConversation();
+            }
+
+        }
+
     }
+
 
 
     // =========================
@@ -376,4 +407,3 @@ function updateDesktopStatus() {
 
 updateDesktopStatus();
 setInterval(updateDesktopStatus, 1000);
-

@@ -527,3 +527,188 @@
     gap:1rem;
     margin-top: 1.5rem;
 }
+
+/* =====================================
+   SELECTION SCREENS
+===================================== */
+
+#selection-1,
+#selection-2 {
+    background: #fff;
+}
+
+#selection-1 .place-selection,
+#selection-2 .activity-selection {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+}
+
+.place-selection, .activity-selection {
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 50px 8vw;
+
+    background: #fff;
+    color: #252525;
+}
+
+
+/* =====================================
+   QUESTION / HEADING
+===================================== */
+
+.selection-heading {
+    display: block;
+    width: 100%;
+    max-width: 900px;
+
+    text-align: center;
+
+    margin: 0 auto 45px;
+}
+
+.selection-heading h2 {
+    color: #252525;
+
+    font-size: clamp(26px, 3vw, 44px);
+    font-weight: 400;
+    line-height: 1.25;
+
+    margin: 0 0 12px;
+}
+
+.selection-heading p {
+    color: #777;
+
+    font-size: 15px;
+    font-weight: 400;
+    font-style: italic;
+
+    margin: 0;
+}
+
+
+/* =====================================
+   BUTTON GRID
+===================================== */
+
+.place-options, .activity-options {
+    width: 100%;
+    max-width: 850px;
+
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+
+    gap: 12px;
+}
+
+
+/* =====================================
+   INDIVIDUAL BUTTONS
+===================================== */
+
+.place-button,
+.activity-button {
+    appearance: none;
+
+    background: transparent;
+
+    border: 1px solid #999;
+    border-radius: 50px;
+
+    color: #252525;
+
+    padding: 13px 24px;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 400;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+
+/* HOVER */
+
+.place-button:hover,
+.activity-button:hover {
+    background: #eee;
+    border-color: #252525;
+}
+
+
+/* SELECTED */
+
+.place-button.selected,
+.activity-button.selected {
+    background: #252525;
+    border-color: #252525;
+    color: #fff;
+}
+
+
+/* =====================================
+   FILM NAVIGATION BUTTON
+===================================== */
+
+/* The existing film Next button */
+
+.film-nav [data-next] {
+    transition: opacity 0.3s ease;
+}
+
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 600px) {
+
+    .place-selection, .activity-selection {
+        padding: 35px 20px;
+    }
+
+    .selection-heading {
+        margin-bottom: 30px;
+    }
+
+    .selection-heading h2 {
+        font-size: 27px;
+    }
+
+    .place-options, .activity-options {
+        gap: 9px;
+    }
+
+    .place-button,
+    .activity-button {
+        padding: 11px 17px;
+        font-size: 13px;
+    }
+
+}
