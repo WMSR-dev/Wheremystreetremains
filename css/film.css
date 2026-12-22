@@ -303,6 +303,35 @@
     font-size: 0.7vw;
     color: #888;
 }
+
+.pile{
+    position: absolute;
+    width: 13%;
+}
+
+.frame .pile img{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+
+    transform: translate(calc(var(--i) * 1.6vw), calc(var(--i) * 1.2vw));
+    box-shadow: 0 0.3vw 1.2vw rgba(0, 0, 0, 0.35);
+    border-radius: 0.3vw;
+
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    transition-delay: calc(var(--i) * 0.7s);
+}
+
+.pile.showing img{
+    opacity: 1;
+}
+
+
 /*
 .frame .collage{
     height: auto;

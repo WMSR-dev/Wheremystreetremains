@@ -1,11 +1,12 @@
 export function startTimed() {
-  const audios = document.querySelectorAll('.frame audio');
+  const audios = document.querySelectorAll('.frame audio, .frame video');
 
   for (let i = 0; i < audios.length; i++) {
     const audio = audios[i];
     const frame = audio.closest('.frame');
     const captions = frame.querySelectorAll('.caption.timed');
     const photos = frame.querySelectorAll('.chat-photo.timed');
+    const piles = frame.querySelectorAll('.pile');
 
     audio.addEventListener('timeupdate', function () {
       // how far through the audio we are: 0 at the start, 1 at the end
@@ -13,6 +14,7 @@ export function startTimed() {
 
       showCurrent(captions, progress);
       showUpTo(photos, progress);
+      showPiles(piles, captions.length, progress);
     });
   }
 }
@@ -38,6 +40,20 @@ function showUpTo(items, progress) {
 
     } else {
       items[i].classList.remove('showing');
+    }
+  }
+}
+
+function showPiles(piles, captionCount, progress) {
+  const current = Math.floor(progress * captionCount);
+
+  for (let i = 0; i < piles.length; i++) {
+    const from = Number(piles[i].dataset.caption);
+
+    if (current >= from) {
+      piles[i].classList.add('showing');
+    } else {
+      piles[i].classList.remove('showing');
     }
   }
 }
